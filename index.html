@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EverBloom Atelier | Wieczne bukiety</title>
+  <meta name="description" content="Jednostronicowa strona sprzedażowa wiecznych bukietów z suszonych i stabilizowanych kwiatów.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8e8ef;
+      --paper: rgba(255, 247, 250, 0.9);
+      --card: #fff7fa;
+      --ink: #33272c;
+      --muted: #7c6872;
+      --line: rgba(135, 96, 112, 0.14);
+      --accent: #cf89a7;
+      --accent-dark: #a95d7f;
+      --green: #94697a;
+      --gold: #efc4d5;
+      --shadow: 0 24px 60px rgba(137, 92, 114, 0.14);
+      --radius: 28px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(207, 137, 167, 0.2), transparent 26%),
+        radial-gradient(circle at 85% 15%, rgba(239, 196, 213, 0.26), transparent 24%),
+        linear-gradient(180deg, #fff7fa 0%, #f9eaf1 45%, #f4dfe8 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .shell {
+      width: min(calc(100% - 26px), 1260px);
+      margin: 14px auto;
+      padding: 16px 0 28px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 251, 253, 0.78), rgba(255, 244, 248, 0.94));
+      box-shadow: 0 30px 80px rgba(141, 96, 118, 0.14);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: min(calc(100% - 34px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 249, 251, 0.88);
+      box-shadow: 0 14px 34px rgba(141, 96, 118, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fffaf4;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      color: #fffaf4;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 16px 28px rgba(140, 65, 36, 0.2);
+      cursor: pointer;
+    }
+
+    .btn.alt {
+      color: var(--ink);
+      background: rgba(255, 249, 251, 0.94);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 248, 251, 0.92);
+      border: 1px solid rgba(207, 137, 167, 0.16);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    h1 { font-size: clamp(3.4rem, 8vw, 6.6rem); max-width: 10ch; margin-top: 18px; }
+    h2 { font-size: clamp(2.7rem, 5vw, 4.4rem); max-width: 10ch; }
+    h3 { font-size: 2.1rem; }
+
+    p { margin: 0; }
+
+    .hero, .contact {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 28px;
+      align-items: center;
+      padding: 64px 0 44px;
+    }
+
+    .hero-copy p, .section-head p, .card p, .contact-copy p, .quote p {
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .checks, .price-list, .mini-list {
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .checks li, .price-list li, .mini-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .checks li::before, .price-list li::before, .mini-list li::before {
+      content: "✦";
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stats, .grid-3, .offers, .quotes {
+      display: grid;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .stats { grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+    .grid-3, .offers, .quotes { grid-template-columns: repeat(3, 1fr); }
+
+    .stat, .card, .offer, .quote, .form-card, .hero-art {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat, .card, .quote { padding: 24px; }
+    .offer, .form-card { padding: 28px; }
+
+    .stat strong {
+      display: block;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span, .quote span {
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 50px 0;
+    }
+
+    .section.soft {
+      padding: 42px 30px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.92), rgba(255, 241, 247, 0.98));
+      border: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      align-items: end;
+      gap: 22px;
+      margin-bottom: 26px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 560px;
+      padding: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 70% 18%, rgba(239, 196, 213, 0.5), transparent 15%),
+        linear-gradient(180deg, rgba(255, 250, 252, 0.92), rgba(249, 231, 238, 0.98));
+      animation: rise 0.8s ease both;
+    }
+
+    .hero-art::before, .hero-art::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .hero-art::before {
+      width: 240px;
+      height: 240px;
+      right: -50px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(207, 137, 167, 0.2), transparent 68%);
+    }
+
+    .hero-art::after {
+      width: 260px;
+      height: 260px;
+      left: -70px;
+      bottom: -70px;
+      background: radial-gradient(circle, rgba(169, 93, 127, 0.16), transparent 68%);
+    }
+
+    .art-badge, .art-note {
+      position: absolute;
+      padding: 14px 16px;
+      border-radius: 22px;
+      background: rgba(255, 249, 251, 0.95);
+      border: 1px solid var(--line);
+    }
+
+    .art-badge { top: 24px; left: 24px; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--accent-dark); }
+    .art-note { max-width: 190px; font-size: 0.94rem; line-height: 1.6; color: var(--muted); }
+    .art-note.top { top: 92px; right: 24px; }
+    .art-note.bottom { left: 24px; bottom: 24px; }
+
+    .bouquet {
+      position: absolute;
+      left: 50%;
+      bottom: 46px;
+      width: 300px;
+      height: 380px;
+      transform: translateX(-50%);
+    }
+
+    .bouquet .wrap-shape {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 160px;
+      height: 170px;
+      transform: translateX(-50%);
+      clip-path: polygon(8% 0, 92% 0, 72% 100%, 28% 100%);
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f6eadb, #e7cfb1);
+      box-shadow: 0 14px 24px rgba(96, 66, 48, 0.14);
+    }
+
+    .bouquet .ribbon {
+      position: absolute;
+      left: 50%;
+      bottom: 76px;
+      width: 100px;
+      height: 16px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #d88d7a);
+    }
+
+    .bloom {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 12px 26px rgba(93, 63, 45, 0.14);
+    }
+
+    .b1 { width: 78px; height: 78px; left: 30px; top: 96px; background: radial-gradient(circle at 35% 35%, #fff1e8, #d9988d 58%, #b05b43); }
+    .b2 { width: 86px; height: 86px; left: 88px; top: 36px; background: radial-gradient(circle at 35% 35%, #fff7eb, #e1bd82 56%, #be824b); }
+    .b3 { width: 96px; height: 96px; left: 138px; top: 18px; background: radial-gradient(circle at 35% 35%, #fffaf5, #e7c2b6 56%, #b86a55); }
+    .b4 { width: 82px; height: 82px; left: 198px; top: 74px; background: radial-gradient(circle at 35% 35%, #fff6ed, #e8c98f 56%, #c38953); }
+    .b5 { width: 72px; height: 72px; left: 214px; top: 150px; background: radial-gradient(circle at 35% 35%, #fff1eb, #d78d84 58%, #aa573f); }
+
+    .offer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      height: 100%;
+      padding-top: 28px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.98), rgba(255, 243, 248, 0.98));
+    }
+
+    .tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 250, 252, 0.96);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .offer-copy-block {
+      min-height: 126px;
+      padding-top: 52px;
+      display: grid;
+      align-content: start;
+      gap: 10px;
+    }
+
+    .offer-copy-block p {
+      margin-top: 0;
+      min-height: 72px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .price {
+      margin-top: 16px;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .offer .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .offer .price-list {
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .accent {
+      padding: 44px 30px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(151, 100, 122, 0.98), rgba(121, 79, 98, 0.96));
+      color: #fff9f1;
+    }
+
+    .accent .eyebrow { background: rgba(255, 255, 255, 0.08); color: #fff9f1; border-color: rgba(255, 255, 255, 0.14); }
+    .accent p, .accent .card p { color: rgba(255, 249, 241, 0.78); }
+    .accent .card { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.12); box-shadow: none; }
+
+    .quote strong, .contact-box strong {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 4px;
+    }
+
+    .offer-head {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      align-items: stretch;
+    }
+
+    .offer-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .offer-copy {
+      display: flex;
+      align-items: center;
+      min-height: 100%;
+    }
+
+    .offer-copy p {
+      max-width: 48ch;
+    }
+
+    .offer-visual {
+      overflow: hidden;
+      min-height: 240px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: rgba(255, 248, 251, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .offer-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .contact-copy {
+      padding: 28px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 248, 251, 0.94), rgba(255, 241, 247, 0.98));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-boxes {
+      display: grid;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .contact-box {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 250, 244, 0.84);
+      border: 1px solid var(--line);
+    }
+
+    .contact-box span, .contact-box a { color: var(--muted); line-height: 1.6; }
+
+    .form-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 252, 247, 0.94);
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-copy, .stat, .card, .offer, .quote, .contact-copy, .form-card {
+      animation: rise 0.7s ease both;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .contact, .section-head, .offer-head, .offer-side, .grid-3, .offers, .quotes { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+      .section-head { align-items: start; }
+      .offer-copy { min-height: auto; }
+      .offer-visual { max-width: 420px; }
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(calc(100% - 14px), 1260px); border-radius: 24px; }
+      .wrap { width: min(calc(100% - 22px), var(--max)); }
+      .topbar, .section.soft, .accent { border-radius: 24px; }
+      .stats, .field-row { grid-template-columns: 1fr; }
+      .hero, .contact, .section { padding: 42px 0; }
+      .hero-art { min-height: 470px; }
+      .bouquet { width: 250px; height: 330px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="wrap topbar">
+      <a class="brand" href="#start">
+        <span class="brand-mark">E</span>
+        EverBloom Atelier
+      </a>
+      <nav>
+        <a href="#dlaczego">Dlaczego my</a>
+        <a href="#oferta">Oferta</a>
+        <a href="#jak">Jak zamówić</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" id="start">
+        <div class="hero-copy">
+          <span class="eyebrow">Ręcznie tworzone bukiety premium</span>
+          <h1>Wieczne bukiety, które zostają na lata.</h1>
+          <p>
+            Tworzymy kompozycje z suszonych i stabilizowanych kwiatów, które nie więdną po tygodniu.
+            To prezent, dekoracja i piękna pamiątka w jednej formie.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#oferta">Zobacz kolekcję</a>
+            <a class="btn alt" href="#kontakt">Zamów swój bukiet</a>
+          </div>
+          <ul class="checks">
+            <li>Personalizacja koloru, wielkości i stylu kompozycji.</li>
+            <li>Opakowanie prezentowe i wysyłka na terenie całej Polski.</li>
+            <li>Efekt premium bez podlewania i codziennej pielęgnacji.</li>
+          </ul>
+          <div class="stats">
+            <div class="stat"><strong>3+ lata</strong><span>estetycznego efektu</span></div>
+            <div class="stat"><strong>48 h</strong><span>na propozycję projektu</span></div>
+            <div class="stat"><strong>100%</strong><span>ręcznej pracy</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <div class="art-badge">Bestseller Atelier</div>
+          <div class="art-note top">Luksusowy wygląd od pierwszego rozpakowania i trwałość na długie miesiące.</div>
+          <div class="art-note bottom">Idealny do wnętrz, na prezent, ślub, rocznicę i wyjątkowe sesje zdjęciowe.</div>
+          <div class="bouquet" aria-hidden="true">
+            <div class="bloom b1"></div>
+            <div class="bloom b2"></div>
+            <div class="bloom b3"></div>
+            <div class="bloom b4"></div>
+            <div class="bloom b5"></div>
+            <div class="wrap-shape"></div>
+            <div class="ribbon"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft" id="dlaczego">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Dlaczego klienci wybierają EverBloom</span>
+            <h2>Sprzedajemy coś więcej niż bukiet.</h2>
+          </div>
+          <p>
+            Nasze kompozycje mają wyglądać pięknie zarówno teraz, jak i za wiele miesięcy.
+            Dlatego łączymy florystyczną jakość, butikową estetykę i doświadczenie premium.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Efekt wow</h3>
+            <p>Bukiety są projektowane tak, by wyglądały luksusowo od pierwszego spojrzenia i pięknie prezentowały się we wnętrzu.</p>
+          </article>
+          <article class="card">
+            <h3>Zero pielęgnacji</h3>
+            <p>Bez podlewania, bez opadających płatków i bez wymiany po kilku dniach. Tylko trwały, spokojny efekt.</p>
+          </article>
+          <article class="card">
+            <h3>Personalizacja</h3>
+            <p>Dopasowujemy kolory i styl do okazji, wnętrza albo osoby, która ma otrzymać bukiet.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="oferta">
+        <div class="section-head offer-head">
+          <div>
+            <span class="eyebrow">Oferta</span>
+            <h2>Wybierz bukiet, który zostanie na dłużej.</h2>
+          </div>
+          <div class="offer-side">
+            <div class="offer-copy">
+              <p>
+                Każda kolekcja może być dopasowana do okazji. Przygotujemy wersję delikatną, nowoczesną albo bardziej odważną i artystyczną.
+              </p>
+            </div>
+            <figure class="offer-visual">
+              <img src="kwiat.jpg" alt="Bukiet różowych kwiatów w eleganckim opakowaniu">
+            </figure>
+          </div>
+        </div>
+        <div class="offers">
+          <article class="offer">
+            <span class="tag">Najczęściej wybierany</span>
+            <div class="offer-copy-block">
+              <h3>Soft Blush</h3>
+              <p>Delikatny bukiet w odcieniach pudrowego różu, kremu i ciepłego beżu.</p>
+            </div>
+            <div class="price">169 zł</div>
+            <ul class="price-list">
+              <li>Idealny na prezent i do kobiecego wnętrza</li>
+              <li>Pakowanie premium i bilecik w cenie</li>
+              <li>Subtelna, romantyczna kompozycja</li>
+            </ul>
+            <a class="btn" href="#kontakt">Wybieram Soft Blush</a>
+          </article>
+          <article class="offer">
+            <span class="tag">Do nowoczesnych wnętrz</span>
+            <div class="offer-copy-block">
+              <h3>Olive Muse</h3>
+              <p>Minimalistyczna kompozycja z oliwkową zielenią, kością słoniową i złamanym karmelem.</p>
+            </div>
+            <div class="price">219 zł</div>
+            <ul class="price-list">
+              <li>Świetna do salonu, biura i stylu japandi</li>
+              <li>Spokojna, premium kolorystyka</li>
+              <li>Większa objętość i mocniejsza forma</li>
+            </ul>
+            <a class="btn" href="#kontakt">Wybieram Olive Muse</a>
+          </article>
+          <article class="offer">
+            <span class="tag">Projekt indywidualny</span>
+            <div class="offer-copy-block">
+              <h3>Atelier Signature</h3>
+              <p>Twój własny bukiet projektowany od zera pod konkretną okazję albo wnętrze.</p>
+            </div>
+            <div class="price">od 289 zł</div>
+            <ul class="price-list">
+              <li>Indywidualny dobór kolorów i skali</li>
+              <li>Możliwość pracy na bazie inspiracji</li>
+              <li>Opcja większych kompozycji premium</li>
+            </ul>
+            <a class="btn" href="#kontakt">Chcę wersję Signature</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section accent" id="jak">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Jak zamówić</span>
+            <h2>Trzy proste kroki do bukietu premium.</h2>
+          </div>
+          <p>Cały proces jest szybki i czytelny, żeby od razu było wiadomo, jak będzie wyglądała finalna kompozycja.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Napisz brief</h3>
+            <p>Podajesz okazję, styl, budżet i ewentualne inspiracje. To wystarczy, żebyśmy ruszyli.</p>
+          </article>
+          <article class="card">
+            <h3>2. Akceptujesz kierunek</h3>
+            <p>W ciągu 48 godzin wracamy z rekomendacją kolekcji albo propozycją projektu indywidualnego.</p>
+          </article>
+          <article class="card">
+            <h3>3. My tworzymy</h3>
+            <p>Ręcznie wykonujemy kompozycję, zabezpieczamy do wysyłki i dostarczamy pod wskazany adres.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="opinie">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Opinie klientek</span>
+            <h2>Bukiety, które codziennie robią wrażenie.</h2>
+          </div>
+          <p>Najczęściej słyszymy, że nasze kompozycje wyglądają jeszcze lepiej na żywo niż na zdjęciach.</p>
+        </div>
+        <div class="quotes">
+          <article class="quote">
+            <p>Bukiet stoi u mnie od miesięcy i dalej wygląda pięknie. To pierwszy prezent kwiatowy, który naprawdę został na dłużej.</p>
+            <strong>Alicja</strong>
+            <span>prezent na rocznicę</span>
+          </article>
+          <article class="quote">
+            <p>Zamówiłam wersję indywidualną do sesji ślubnej i efekt był dokładnie taki, jak chciałam. Elegancko, delikatnie i bardzo premium.</p>
+            <strong>Karolina</strong>
+            <span>bukiet ślubny Signature</span>
+          </article>
+          <article class="quote">
+            <p>Zero podlewania, zero stresu, a wnętrze od razu wygląda bardziej dopracowanie. Piękna rzecz do mieszkania.</p>
+            <strong>Marta</strong>
+            <span>kompozycja do salonu</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="kontakt">
+        <div class="contact-copy">
+          <span class="eyebrow">Kontakt i zamówienia</span>
+          <h2>Zamów bukiet, który nie kończy się po tygodniu.</h2>
+          <p>
+            Napisz, dla kogo tworzymy kompozycję i jaki klimat chcesz osiągnąć. Przygotujemy propozycję, która będzie pięknie wyglądać
+            zarówno na żywo, jak i na zdjęciach.
+          </p>
+          <div class="contact-boxes">
+            <div class="contact-box">
+              <strong>E-mail</strong>
+              <a href="mailto:zamowienia@everbloom.pl">zamowienia@everbloom.pl</a>
+            </div>
+            <div class="contact-box">
+              <strong>Instagram</strong>
+              <a href="https://instagram.com" target="_blank" rel="noreferrer">@everbloom.atelier</a>
+            </div>
+            <div class="contact-box">
+              <strong>Dostawa</strong>
+              <span>Wysyłka na terenie całej Polski i odbiór osobisty po wcześniejszym ustaleniu.</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="lead-form">
+          <div>
+            <span class="eyebrow">Krótki brief</span>
+            <h3>Wyślij zapytanie w minutę</h3>
+            <p>Po kliknięciu przycisku otworzymy gotową wiadomość e-mail z uzupełnionymi danymi.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Imię</label>
+              <input id="name" name="name" type="text" placeholder="Np. Julia" required>
+            </div>
+            <div class="field">
+              <label for="email">Adres e-mail</label>
+              <input id="email" name="email" type="email" placeholder="Np. julia@email.pl" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="collection">Typ bukietu</label>
+              <select id="collection" name="collection">
+                <option>Soft Blush</option>
+                <option>Olive Muse</option>
+                <option>Atelier Signature</option>
+                <option>Jeszcze nie wiem</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="budget">Budżet</label>
+              <select id="budget" name="budget">
+                <option>do 200 zł</option>
+                <option>200-300 zł</option>
+                <option>300-500 zł</option>
+                <option>500 zł i więcej</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Szczegóły zamówienia</label>
+            <textarea id="message" name="message" rows="5" placeholder="Np. prezent na rocznicę, jasne kolory, styl delikatny i elegancki, dostawa do Krakowa..."></textarea>
+          </div>
+          <button class="btn" type="submit">Wyślij zapytanie</button>
+          <p id="form-note">Jeśli wolisz, napisz bezpośrednio na adres zamowienia@everbloom.pl.</p>
+        </form>
+      </section>
+
+      <footer>
+        <span>© <span id="year"></span> EverBloom Atelier. Wieczne bukiety tworzone z myślą o pięknych wnętrzach i wyjątkowych okazjach.</span>
+        <div class="footer-links">
+          <a href="#oferta">Oferta</a>
+          <a href="#opinie">Opinie</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("lead-form");
+    const note = document.getElementById("form-note");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = data.get("name");
+      const email = data.get("email");
+      const collection = data.get("collection");
+      const budget = data.get("budget");
+      const message = data.get("message") || "Do ustalenia w wiadomości zwrotnej.";
+
+      const subject = `Zapytanie o wieczny bukiet - ${collection}`;
+      const body = [
+        "Dzień dobry,",
+        "",
+        "chcę zamówić wieczny bukiet.",
+        "",
+        `Imię: ${name}`,
+        `E-mail: ${email}`,
+        `Kolekcja: ${collection}`,
+        `Budżet: ${budget}`,
+        "",
+        "Szczegóły:",
+        message,
+        "",
+        "Pozdrawiam"
+      ].join("\n");
+
+      window.location.href = `mailto:zamowienia@everbloom.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      note.textContent = "Gotowe. Otwieramy Twoją aplikację pocztową z przygotowaną wiadomością.";
+    });
+  </script>
+</body>
+</html>
